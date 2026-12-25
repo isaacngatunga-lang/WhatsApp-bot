@@ -1,7 +1,15 @@
-console.log("WhatsApp Bot is starting...");
+const http = require("http");
 
-function startBot() {
-    console.log("Bot is running!");
-}
+const PORT = process.env.PORT || 3000;
 
-startBot();
+const server = http.createServer((req, res) => {
+    res.writeHead(200, {
+        "Content-Type": "text/plain"
+    });
+
+    res.end("WhatsApp Bot Project is Online!");
+});
+
+server.listen(PORT, () => {
+    console.log("Server is running on port " + PORT);
+}); 
